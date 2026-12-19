@@ -15,8 +15,13 @@
 @media(max-width:780px){.feature{grid-template-columns:1fr}.preview{margin:0 23px 23px}.secondary{grid-template-columns:1fr}.secondary .content{min-height:0}.hero{padding-top:50px}.header-links{gap:12px}}@media(max-width:480px){.shell{width:calc(100% - 28px)}.header-inner{gap:9px;min-height:62px}.brand{font-size:1rem}.header-links{gap:9px}.header-links .projects-link{display:none}.header-links a{font-size:.79rem}.theme{font-size:.73rem;padding:7px 8px}.hero{padding:40px 0 30px}.project-section-header a{font-size:.79rem}.content{padding:20px}.preview{margin:0 15px 15px}.actions{width:100%}.button{flex:1 1 auto;min-width:0;text-align:center}.site-footer{flex-direction:column;align-items:flex-start}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.project-card:hover,.swatch:hover{transform:none}}
 
 
+
+
 .contact{scroll-margin-top:90px;padding-bottom:46px}.contact h2{font-size:1.1rem;margin:0 0 15px}.contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.contact-card{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;min-height:88px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:border-color .2s,background .2s}.contact-card strong{font-size:.94rem;color:var(--text)}.contact-card span{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}.contact-card:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}.contact-card:hover span{color:var(--accent)}
 @media(max-width:850px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.contact-grid{grid-template-columns:1fr;gap:9px}.contact-card{min-height:68px;padding:12px 16px}}
+
+.support{padding-bottom:46px;scroll-margin-top:90px}.support h2{font-size:1.1rem;margin:0 0 15px}.support-list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0}.support-list li{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:88px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;background:var(--panel);font-size:.94rem;font-weight:700}.support-list span{font-size:.84rem;font-weight:400;color:var(--muted)}
+@media(max-width:850px){.support-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.support-list{grid-template-columns:1fr;gap:9px}.support-list li{min-height:64px;padding:12px 16px}}
 </style>
 </head>
 <body>
@@ -30,6 +35,15 @@
 <article class="project-card tcms"><div class="content"><span class="project-mark" aria-hidden="true">T</span><p class="category">Web publishing</p><h3 class="project-name">TCMS</h3><p>Ty Clifford's Content Management System. A PHP blog and publishing platform built around portable Markdown content, clean URLs, configurable themes, and a dedicated macOS client.</p><ul class="tags" aria-label="TCMS technologies"><li>PHP</li><li>Markdown</li><li>SQLite / JSON</li></ul><div class="actions"><a class="button" href="https://github.com/snick512/tcms">View repository ↗</a></div></div></article>
 <article class="project-card shorturl"><div class="content"><span class="project-mark" aria-hidden="true">↗</span><p class="category">Link management</p><h3 class="project-name">shortURL</h3><p>Create memorable links under your own domain. Manage and update destinations, track clicks locally, and automate link creation through a scoped API.</p><ul class="tags" aria-label="shortURL technologies"><li>PHP</li><li>SQLite</li><li>REST API</li></ul><div class="actions"><a class="button" href="https://github.com/snick512/shortURL">View repository ↗</a></div></div></article>
 </div></section>
+<section id="support" class="support" aria-labelledby="support-title">
+<h2 id="support-title">I support</h2>
+<ul class="support-list">
+<li>Universal healthcare</li>
+<li>Food for everyone</li>
+<li>Open borders</li>
+<li>Decentralization<span>Get your own website on the web!</span></li>
+</ul>
+</section>
 <section id="contact" class="contact" aria-labelledby="contact-title">
 <h2 id="contact-title">Connect with Ty</h2>
 <div class="contact-grid">
@@ -45,4 +59,6 @@
 </script>
 </body>
 </html>
+
+
 
