@@ -21,6 +21,19 @@
 @media(max-width:700px){html{scroll-padding-top:14px}.header{position:relative}.nav-wrap{padding:13px 0 9px;flex-wrap:wrap;gap:8px;justify-content:space-between}.nav-wrap nav{order:3;width:100%;margin:0;gap:1px 15px}.nav-wrap .control{margin-left:auto}.hero{grid-template-columns:1fr;gap:22px;padding:32px 0}.hero h1{font-size:clamp(2.6rem,9vw,4.2rem)}.hero-photo{width:100%;min-height:0;aspect-ratio:1.25;max-height:400px}.role{font-size:.73rem}.social-grid,.project-grid,.projects-feature,.contact-support{grid-template-columns:1fr}.gallery-card{display:flex;grid-column:auto}.gallery-stage{margin:0 14px;aspect-ratio:1.2}.gallery-card .card-head{padding-top:19px}.gallery-caption{padding-top:12px;align-self:stretch}.gallery-card .source-action{align-self:auto}.projects-feature{gap:22px;padding:20px}.project-grid{gap:12px}.mini-art{height:165px}.values{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-note{flex-wrap:wrap;gap:2px}.section{padding:28px 0}.section-head{gap:7px}.footer{gap:12px}}
 @media(max-width:385px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:2.45rem}.values{grid-template-columns:1fr}.gallery-controls{gap:5px}.gallery-controls .control{padding:5px 9px}.gallery-original{margin-left:5px}nav{gap:1px 10px}.swatch{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media(forced-colors:active){.swatch{forced-color-adjust:none;border:1px solid ButtonText}.btn{border:1px solid ButtonText}.live .dot{forced-color-adjust:none}.btn-main{color:ButtonText;background:ButtonFace}}
+
+/* Self-contained funding tracker — uses the existing light/dark palette. */
+.funding-tracker{width:100%;margin:0 0 18px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.funding-tracker h3{font-size:.95rem;margin:0 0 8px}
+.funding-tracker .funding-amount{color:var(--text);font-size:1.06rem;line-height:1.35;margin:0 0 10px;overflow-wrap:anywhere}
+.funding-amount strong{font-size:clamp(1.35rem,3vw,1.9rem);font-weight:800;letter-spacing:-.035em;color:var(--accent)}
+.funding-progress{display:block;width:100%;height:12px;appearance:none;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel2);accent-color:var(--accent)}
+.funding-progress::-webkit-progress-bar{background:var(--panel2)}
+.funding-progress::-webkit-progress-value{background:var(--accent);border-radius:5px}
+.funding-progress::-moz-progress-bar{background:var(--accent);border-radius:5px}
+.funding-details{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
+.funding-tracker .funding-note{font-size:.75rem;line-height:1.4;margin:10px 0 0}
+@media(forced-colors:active){.funding-progress{appearance:auto}}
 </style>
 </head>
 <body>
@@ -70,7 +83,26 @@
 <article class="card mini-project"><div class="mini-art tcms-art" aria-hidden="true">TCMS<small>Markdown · PHP · SQLite</small></div><h3>TCMS</h3><p>My own publishing system, powering my blog. Portable Markdown content, clean URLs and configurable themes.</p><div class="project-links"><a href="https://cms.tyclifford.com/">See the blog ↗</a><a href="https://github.com/snick512/tcms">Repository</a></div></article>
 </div></section>
 <section class="section" aria-labelledby="values-title"><div class="section-head"><h2 id="values-title">I support</h2></div><ul class="values"><li>Universal healthcare<span>Humans should do better.</span></li><li>Food for everyone<span>We waste way too much.</span></li><li>Open borders<span>We're citizens of Earth.</span></li><li>Decentralization<span>Get your own website on the web!</span></li></ul></section>
-<section class="section contact-support" id="connect" aria-label="Connect and support"><div class="card contact-box"><h2>Connect with Ty</h2><p>Share your blog with me. Let's talk music, technology, and the open web.</p><div class="contacts"><a href="mailto:ty@tyclifford.com">Email ↗</a><a href="https://bsky.app/profile/tyclifford.com">Bluesky ↗</a><a href="https://github.com/snick512">GitHub ↗</a><a href="https://imgur.com/user/snick512/posts">Imgur ↗</a><a href="https://tyclifford.com/live/">Watch live ↗</a></div></div><div class="card support-box"><h2>Let's keep building.</h2><p>Enjoy my writing, open-source projects or live broadcasts? Help support what I create next.</p><div class="project-actions"><a class="btn btn-main" href="https://go.tyclifford.com/patreon">Join me on Patreon ↗</a><a class="btn" href="https://go.tyclifford.com/tip">Tip via PayPal ↗</a></div></div></section>
+<section class="section contact-support" id="connect" aria-label="Connect and support"><div class="card contact-box"><h2>Connect with Ty</h2><p>Share your blog with me. Let's talk music, technology, and the open web.</p><div class="contacts"><a href="mailto:ty@tyclifford.com">Email ↗</a><a href="https://bsky.app/profile/tyclifford.com">Bluesky ↗</a><a href="https://github.com/snick512">GitHub ↗</a><a href="https://imgur.com/user/snick512/posts">Imgur ↗</a><a href="https://tyclifford.com/live/">Watch live ↗</a></div></div><div class="card support-box"><h2>Let's keep building.</h2><p>Enjoy my writing, open-source projects or live broadcasts? Help support what I create next.</p>
+<!-- FUNDING TRACKER: edit the values below to update the public display.
+     Use plain numbers (e.g. 125.50), without commas or currency symbols.
+     Set both data-raised and data-goal; goal must be greater than zero.
+     Currency is an ISO 4217 code. Change the heading to rename the budget.
+     Leave values empty until the actual totals are known. No external requests. -->
+<section class="funding-tracker" id="funding-tracker" aria-labelledby="funding-title"
+         data-raised="9.50" data-goal="500" data-currency="USD">
+  <h3 id="funding-title">Support Ty’s work</h3>
+  <div id="funding-summary" hidden>
+    <p class="funding-amount"><strong id="funding-raised"></strong> out of <span id="funding-goal"></span> raised</p>
+    <progress class="funding-progress" id="funding-progress" max="100" value="0" aria-label="Funding progress" aria-describedby="funding-details"></progress>
+    <div class="funding-details" id="funding-details">
+      <span id="funding-percent"></span>
+      <span id="funding-remaining"></span>
+    </div>
+  </div>
+  <p class="funding-note" id="funding-status">Enable JavaScript to view the funding tracker.</p>
+</section>
+<div class="project-actions"><a class="btn btn-main" href="https://go.tyclifford.com/patreon">Join me on Patreon ↗</a><a class="btn" href="https://go.tyclifford.com/tip">Tip via PayPal ↗</a></div></div></section>
 </main>
 <footer class="wrap footer"><span>© 2026 Ty Clifford · <a href="https://tyclifford.com/">tyclifford.com</a> · <a href="/archive.html">Previous homepage</a></span><div class="palette" role="group" aria-label="Accent color"><span>Accent</span><button class="swatch" data-color="pink" aria-label="Pink" aria-pressed="true" style="--c:var(--pink)"></button><button class="swatch" data-color="green" aria-label="Green" aria-pressed="false" style="--c:var(--green)"></button><button class="swatch" data-color="purple" aria-label="Purple" aria-pressed="false" style="--c:var(--purple)"></button><button class="swatch" data-color="blue" aria-label="Blue" aria-pressed="false" style="--c:var(--blue)"></button><button class="swatch" data-color="red" aria-label="Red" aria-pressed="false" style="--c:var(--red)"></button><button class="swatch" data-color="orange" aria-label="Orange" aria-pressed="false" style="--c:var(--orange)"></button></div></footer>
 <script type="application/json" id="gallery-data">[{"kind": "image", "title": "KittTTTy ZzZZZz", "alt": "A cat curled up asleep beside the keyboard.", "src": "/home-media-46c68a7a77d3d7e0.jpg", "url": "https://imgur.com/gallery/kittttty-zzzzzz-V6ZvUhH"}, {"kind": "image", "title": "Cat TV!", "alt": "A black-and-white cat watching a nature scene on a television.", "src": "/home-media-32808061f986a1af.jpg", "url": "https://imgur.com/gallery/cat-tv-UIlr097"}, {"kind": "image", "title": "Still her spot to this day.", "alt": "A cat beside a computer screen illuminated by blue and purple lights.", "src": "/home-media-06bd30653360c28b.jpg", "url": "https://imgur.com/gallery/still-her-spot-to-this-day-SK6CuI8"}, {"kind": "image", "title": "Bad kitty.", "alt": "Black-and-white photo of a cat reaching around an object beside a dangling cord.", "src": "/home-media-8e3dcaa378e6e031.jpg", "url": "https://imgur.com/gallery/bad-kitty-duYT0pS"}, {"kind": "video", "title": "Kiiiiitttttyyy", "alt": "Silent 15-second clip of a cat interacting with a hand on the floor.", "src": "/home-media-b3ff29d5041f55a9.mp4", "poster": "/home-media-bb389be0d41e87eb.jpg", "url": "https://imgur.com/gallery/kiiiiitttttyyy-rKUV8dj"}]</script>
@@ -87,6 +119,38 @@ function syncRotation(){rotation.textContent=enabled?'Pause rotation':'Start rot
 function schedule(){clearTimeout(timer);if(enabled&&!hover&&!focused&&!document.hidden&&(!stage.querySelector('video')||stage.querySelector('video').paused)){timer=setTimeout(()=>render(index+1,false),8000)}}
 function render(i,manual){index=(i+items.length)%items.length;const item=items[index];stage.replaceChildren();let media;if(item.kind==='video'){media=document.createElement('video');media.controls=true;media.playsInline=true;media.preload='metadata';media.muted=true;media.poster=item.poster;media.setAttribute('aria-label',item.alt);media.addEventListener('play',()=>{clearTimeout(timer);enabled=false;syncRotation()});media.addEventListener('pause',schedule);media.addEventListener('ended',schedule)}else{media=document.createElement('img');media.alt=item.alt;}media.src=item.src;stage.append(media);caption.textContent=item.title;count.textContent=(item.kind==='video'?'Video':'Photo')+' · '+(index+1)+' of '+items.length;desc.textContent=item.alt;original.href=item.url;if(manual)announce.textContent=item.title+', '+count.textContent;schedule()}
 document.querySelector('#gallery-controls').hidden=false;document.querySelector('#prev').addEventListener('click',()=>{enabled=false;syncRotation();render(index-1,true)});document.querySelector('#next').addEventListener('click',()=>{enabled=false;syncRotation();render(index+1,true)});rotation.addEventListener('click',()=>{enabled=!enabled;syncRotation();schedule()});region.addEventListener('pointerenter',()=>{hover=true;schedule()});region.addEventListener('pointerleave',()=>{hover=false;schedule()});region.addEventListener('focusin',()=>{focused=true;schedule()});region.addEventListener('focusout',ev=>{if(!region.contains(ev.relatedTarget)){focused=false;schedule()}});document.addEventListener('visibilitychange',schedule);motion.addEventListener('change',()=>{if(motion.matches){enabled=false;syncRotation();schedule()}});syncRotation();schedule();
+})();
+</script>
+
+<script>
+/* Local-only funding calculation; no fetch, timer or external dependencies. */
+(() => {
+  'use strict';
+  const tracker = document.getElementById('funding-tracker');
+  const { raised, goal, currency } = tracker.dataset;
+  document.getElementById('funding-status').textContent = 'Funding goal to be announced.';
+  const valid = text => text.trim() !== '' && /^\d+(?:\.\d{1,2})?$/.test(text.trim()) && Number.isFinite(Number(text));
+  if (!valid(raised) || !valid(goal) || Number(goal) <= 0) return;
+  const raisedCents = Math.round(Number(raised) * 100);
+  const goalCents = Math.round(Number(goal) * 100);
+  if (!Number.isSafeInteger(raisedCents) || !Number.isSafeInteger(goalCents) || goalCents <= 0) return;
+  let formatter;
+  try { formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency }); }
+  catch { return; }
+  const money = cents => formatter.format(cents / 100);
+  const percent = 100 * raisedCents / goalCents;
+  const count = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+  const select = id => document.getElementById(id);
+  select('funding-raised').textContent = money(raisedCents);
+  select('funding-goal').textContent = money(goalCents);
+  select('funding-progress').value = Math.min(percent, 100);
+  select('funding-progress').setAttribute('aria-valuetext', count.format(percent) + '% funded');
+  select('funding-percent').textContent = count.format(percent) + '% funded';
+  select('funding-remaining').textContent = raisedCents >= goalCents
+    ? (raisedCents === goalCents ? 'Goal reached!' : 'Goal exceeded by ' + money(raisedCents - goalCents))
+    : money(goalCents - raisedCents) + ' remaining';
+  select('funding-summary').hidden = false;
+  select('funding-status').textContent = 'Funding totals are updated manually.';
 })();
 </script>
 </body></html>
