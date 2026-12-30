@@ -33,6 +33,17 @@
 .funding-progress::-moz-progress-bar{background:var(--accent);border-radius:5px}
 .funding-details{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
 .funding-tracker .funding-note{font-size:.75rem;line-height:1.4;margin:10px 0 0}
+.funding-month{color:var(--muted);font-size:.86rem;font-weight:600;margin:0 0 6px}
+.funding-archive{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);text-align:left}
+.funding-archive summary{cursor:pointer;color:var(--text);font-weight:650;font-size:.88rem}
+.funding-archive summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.funding-history{display:grid;gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.funding-history li{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.funding-history h4{font-size:.86rem;margin:0 0 5px;color:var(--text)}
+.funding-history p{font-size:.82rem;line-height:1.45;margin:0;color:var(--muted)}
+.funding-history strong{color:var(--text)}
+.funding-history .funding-progress{height:8px;margin-top:8px}
+.funding-tracker .funding-month{margin:0 0 6px}
 @media(forced-colors:active){.funding-progress{appearance:auto}}
 
 .monthly-shell{width:100%;padding:14px 0 16px;margin-bottom:14px;border-bottom:1px solid var(--line)}.monthly-shell h3{font-size:1.05rem;color:var(--text);margin-bottom:6px}.monthly-shell p{font-size:.9rem;line-height:1.5;margin:0}
@@ -101,23 +112,42 @@
 </div></section>
 <section class="section" aria-labelledby="values-title"><div class="section-head"><h2 id="values-title">I support</h2></div><ul class="values"><li>Universal healthcare<span>Humans should do better.</span></li><li>Food for everyone<span>We waste way too much.</span></li><li>Open borders<span>We're citizens of Earth.</span></li><li>Decentralization<span>Get your own website on the web!</span></li></ul></section>
 <section class="section contact-support" id="connect" aria-label="Connect and support"><div class="card contact-box"><h2>Connect with Ty</h2><p>Share your blog with me. Let's talk music, technology, and the open web.</p><div class="contacts"><a href="mailto:ty@tyclifford.com">Email ↗</a><a href="https://bsky.app/profile/tyclifford.com">Bluesky ↗</a><a href="https://github.com/snick512">GitHub ↗</a><a href="https://imgur.com/user/snick512/posts">Imgur ↗</a><a href="https://tyclifford.com/live/">Watch live ↗</a></div></div><div class="card support-box"><h2>Let's keep building.</h2><p>Help keep voice-first production tools, my other open-source projects, writing and independent broadcasts going.</p>
-<!-- FUNDING TRACKER: edit the values below to update the public display.
-     Use plain numbers (e.g. 125.50), without commas or currency symbols.
-     Set both data-raised and data-goal; goal must be greater than zero.
-     Currency is an ISO 4217 code. Change the heading to rename the budget.
-     Leave values empty until the actual totals are known. No external requests. -->
-<section class="funding-tracker" id="funding-tracker" aria-labelledby="funding-title"
-         data-raised="9.50" data-goal="500" data-currency="USD">
+<!-- MONTHLY BUDGET: edit the JSON below directly in this HTML file.
+     defaultGoal is the recurring monthly goal in USD. Each saved month has its own
+     goal and raised values; use YYYY-MM keys, keep past entries, and add or edit
+     the current month's entry as contributions arrive. Amounts are dollars.
+     The tracker switches months automatically in America/New_York, without an API
+     or scheduled GitHub job. A month without an entry starts at $0 recorded.
+     Past months without saved entries are not included in the archive. -->
+<script type="application/json" id="monthly-budget-data">
+{
+  "currency": "USD",
+  "timeZone": "America/New_York",
+  "defaultGoal": 16.00,
+  "months": {
+    "2026-12": { "goal": 16.00, "raised": 9.50 },
+    "2027-01": { "goal": 16.00, "raised": 0.00 }
+  }
+}
+</script>
+<section class="funding-tracker" id="funding-tracker" aria-labelledby="funding-title">
   <h3 id="funding-title">Support Ty’s work</h3>
   <div id="funding-summary" hidden>
+    <p class="funding-month" id="funding-month"></p>
     <p class="funding-amount"><strong id="funding-raised"></strong> out of <span id="funding-goal"></span> raised</p>
-    <progress class="funding-progress" id="funding-progress" max="100" value="0" aria-label="Funding progress" aria-describedby="funding-details"></progress>
+    <progress class="funding-progress" id="funding-progress" max="100" value="0" aria-label="Monthly funding progress" aria-describedby="funding-details"></progress>
     <div class="funding-details" id="funding-details">
       <span id="funding-percent"></span>
       <span id="funding-remaining"></span>
     </div>
   </div>
-  <p class="funding-note" id="funding-status">Enable JavaScript to view the funding tracker.</p>
+  <p class="funding-note" id="funding-status">Enable JavaScript to view the monthly budget and archive.</p>
+  <details class="funding-archive" id="funding-archive" hidden>
+    <summary>Monthly budget archive</summary>
+    <p class="funding-note" id="funding-archive-note">Previous months with saved totals. Each month is tracked separately.</p>
+    <ul class="funding-history" id="funding-history" aria-describedby="funding-archive-note"></ul>
+    <p class="funding-note" id="funding-archive-empty" hidden>No completed months yet. Saved months appear here after the month ends.</p>
+  </details>
 </section>
 <div class="monthly-shell"><h3>Donate monthly, get a monthly shell.</h3><p>Join a paid Patreon tier and receive a monthly shell account to explore and experiment with my software, with 2 GB of storage space and support for at least 10 concurrent viewers.</p></div>
 <div class="project-actions"><a class="btn btn-main" href="https://go.tyclifford.com/patreon">Join me on Patreon ↗</a><a class="btn" href="https://go.tyclifford.com/tip">Tip via PayPal ↗</a></div></div></section>
@@ -141,34 +171,95 @@ document.querySelector('#gallery-controls').hidden=false;document.querySelector(
 </script>
 
 <script>
-/* Local-only funding calculation; no fetch, timer or external dependencies. */
+/* Monthly funding calculator: all amounts are configured above, no external requests. */
 (() => {
   'use strict';
-  const tracker = document.getElementById('funding-tracker');
-  const { raised, goal, currency } = tracker.dataset;
-  document.getElementById('funding-status').textContent = 'Funding goal to be announced.';
-  const valid = text => text.trim() !== '' && /^\d+(?:\.\d{1,2})?$/.test(text.trim()) && Number.isFinite(Number(text));
-  if (!valid(raised) || !valid(goal) || Number(goal) <= 0) return;
-  const raisedCents = Math.round(Number(raised) * 100);
-  const goalCents = Math.round(Number(goal) * 100);
-  if (!Number.isSafeInteger(raisedCents) || !Number.isSafeInteger(goalCents) || goalCents <= 0) return;
-  let formatter;
-  try { formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency }); }
-  catch { return; }
-  const money = cents => formatter.format(cents / 100);
-  const percent = 100 * raisedCents / goalCents;
-  const count = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
   const select = id => document.getElementById(id);
-  select('funding-raised').textContent = money(raisedCents);
-  select('funding-goal').textContent = money(goalCents);
-  select('funding-progress').value = Math.min(percent, 100);
-  select('funding-progress').setAttribute('aria-valuetext', count.format(percent) + '% funded');
-  select('funding-percent').textContent = count.format(percent) + '% funded';
-  select('funding-remaining').textContent = raisedCents >= goalCents
-    ? (raisedCents === goalCents ? 'Goal reached!' : 'Goal exceeded by ' + money(raisedCents - goalCents))
-    : money(goalCents - raisedCents) + ' remaining';
-  select('funding-summary').hidden = false;
-  select('funding-status').textContent = 'Funding totals are updated manually.';
+  const status = select('funding-status');
+  const cents = value => {
+    const raw = Math.round(value * 100);
+    return typeof value === 'number' && Number.isFinite(value) && value >= 0 &&
+      Number.isSafeInteger(raw) && Math.abs(value * 100 - raw) < 0.00001 ? raw : NaN;
+  };
+  const validMonth = key => /^\d{4}-(0[1-9]|1[0-2])$/.test(key);
+  let config, formatter, monthClock;
+  try {
+    config = JSON.parse(select('monthly-budget-data').textContent);
+    formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: config.currency });
+    monthClock = new Intl.DateTimeFormat('en-US', { timeZone: config.timeZone, year: 'numeric', month: '2-digit' });
+  } catch {
+    status.textContent = 'Monthly budget totals are unavailable.';
+    return;
+  }
+  const records = Object.entries(config.months || {}).filter(([key, record]) =>
+    validMonth(key) && record && cents(record.goal) > 0 && Number.isFinite(cents(record.raised)));
+  const months = new Map(records);
+  const defaultGoal = cents(config.defaultGoal);
+  if (!(defaultGoal > 0)) {
+    status.textContent = 'Monthly budget goal to be announced.';
+    return;
+  }
+  const money = amount => formatter.format(amount / 100);
+  const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+  const monthName = key => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' })
+    .format(new Date(key + '-01T00:00:00Z'));
+  function currentMonth() {
+    const parts = monthClock.formatToParts(new Date());
+    return parts.find(part => part.type === 'year').value.padStart(4,'0') + '-' + parts.find(part => part.type === 'month').value;
+  }
+  function stats(record) {
+    const goal = cents(record.goal), raised = cents(record.raised);
+    const percent = 100 * raised / goal;
+    return { goal, raised, percent, percentText: number.format(percent) + '% funded',
+      remaining: raised > goal ? 'Goal exceeded by ' + money(raised - goal) :
+        raised === goal ? 'Goal reached!' : money(goal - raised) + ' remaining' };
+  }
+  let displayedMonth = '';
+  function render() {
+    const key = currentMonth();
+    if (displayedMonth === key) return;
+    displayedMonth = key;
+    const saved = months.get(key);
+    const data = stats(saved || {goal: config.defaultGoal, raised: 0});
+    const progress = select('funding-progress');
+    select('funding-month').textContent = monthName(key) + ' · Monthly budget';
+    select('funding-raised').textContent = money(data.raised);
+    select('funding-goal').textContent = money(data.goal);
+    progress.value = Math.min(data.percent, 100);
+    progress.setAttribute('aria-valuetext', data.percentText);
+    select('funding-percent').textContent = data.percentText;
+    select('funding-remaining').textContent = data.remaining;
+    select('funding-summary').hidden = false;
+    status.textContent = (saved ? 'Funding totals are updated manually.' : 'No contributions recorded for this month yet.') +
+      ' The goal resets each calendar month.';
+    const history = select('funding-history');
+    history.replaceChildren();
+    const past = records.filter(([month]) => month < key).sort(([a], [b]) => b.localeCompare(a));
+    for (const [month, record] of past) {
+      const result = stats(record);
+      const item = document.createElement('li');
+      const heading = document.createElement('h4');
+      heading.textContent = monthName(month);
+      const details = document.createElement('p');
+      const amount = document.createElement('strong');
+      amount.textContent = money(result.raised) + ' of ' + money(result.goal);
+      details.append(amount, ' raised · ' + result.percentText + ' · ' + result.remaining);
+      const meter = document.createElement('progress');
+      meter.className = 'funding-progress';
+      meter.max = 100;
+      meter.value = Math.min(result.percent, 100);
+      meter.setAttribute('aria-label', monthName(month) + ' funding progress');
+      meter.setAttribute('aria-valuetext', result.percentText);
+      item.append(heading, details, meter);
+      history.append(item);
+    }
+    select('funding-archive-empty').hidden = past.length > 0;
+    select('funding-archive').hidden = false;
+  }
+  render();
+  // Check locally while the tab remains open, including at a month boundary.
+  setInterval(render, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 })();
 </script>
 </body></html>
